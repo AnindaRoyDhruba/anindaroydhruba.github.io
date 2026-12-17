@@ -4,659 +4,902 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aninda Roy Dhruba</title>
-<meta name="description" content="Aninda Roy Dhruba — Lecturer at Northern University Bangladesh. Notes on teaching, NLP research, and whatever else I'm building.">
+<meta name="description" content="Aninda Roy Dhruba, Lecturer in CSE at Northern University Bangladesh. Research on medical AI, Bengali NLP and fairness in language models, with published work at IEEE ICCIT and in Elsevier's Array.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a1413">
+<meta property="og:title" content="Aninda Roy Dhruba">
+<meta property="og:description" content="Lecturer in CSE at Northern University Bangladesh. Medical AI, Bengali NLP and fairness in language models.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://anindaroydhruba.github.io/">
 <script>
   (function(){
+    document.documentElement.classList.add('js');
     var t = null;
     try { t = localStorage.getItem('theme'); } catch(e){}
-    if (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
-    if (t === 'dark') document.documentElement.setAttribute('data-theme','dark');
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
   })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700;800&family=Caveat:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Aninda Roy Dhruba",
+  "jobTitle": "Lecturer",
+  "worksFor": {"@type": "CollegeOrUniversity", "name": "Northern University Bangladesh"},
+  "alumniOf": {"@type": "CollegeOrUniversity", "name": "Chittagong University of Engineering and Technology"},
+  "url": "https://anindaroydhruba.github.io/",
+  "sameAs": ["https://scholar.google.com/citations?user=kiLhyQgAAAAJ", "https://github.com/D-R0Y"]
+}
+</script>
 <style>
-  :root{
-    --ink:#1E2B26;
-    --paper:#EFE8D6;
-    --paper-2:#E4DBC2;
-    --card:#F8F3E4;
-    --teal:#1F7A6C;
-    --teal-dark:#155950;
-    --coral:#D65A34;
-    --mustard:#C8912F;
-    --text:#2B2620;
-    --muted:#736A5B;
-    --rule:#C7BC9E;
-    --tape:rgba(200,145,47,.32);
-    --polaroid:#ffffff;
-    color-scheme:light;
-  }
-
-  :root[data-theme="dark"]{
-    --ink:#EDE6D3;
-    --paper:#131E1A;
-    --paper-2:#1E2C27;
-    --card:#1A2924;
-    --teal:#4FB5A3;
-    --teal-dark:#6CC9B8;
-    --coral:#F07A52;
-    --mustard:#E0A94A;
-    --text:#D8D2C0;
-    --muted:#9F9B88;
-    --rule:#3A4A43;
-    --tape:rgba(224,169,74,.28);
-    --polaroid:#E9E3D0;
+:root{
+  color-scheme:light;
+  --display:Sora,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Noto Sans Bengali",sans-serif;
+  --text:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Noto Sans Bengali",sans-serif;
+  /* --fill: coral behind white text (5.3:1). --coral: accents that carry no text. */
+  --bg:#ffffff;
+  --ink:#0e1a1a;
+  --mut:#4b5c5a;
+  --line:#dbe6e4;
+  --panel:#f0f6f5;
+  --teal:#0e5e58;
+  --deep:#0b3f3b;
+  --deep2:#125a54;
+  --coral:#d8492a;
+  --paper:#ffffff;
+  --shadow:rgba(11,63,59,.14);
+  --bar:rgba(255,255,255,.74);
+  --fill:#c23c1f;
+  --focus:#b5361a;
+  --tint:#e1efec;
+}
+/* dark follows the system; the two dark blocks must stay identical */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
     color-scheme:dark;
+    --bg:#0a1413;
+    --ink:#e7f0ee;
+    --mut:#9fb2af;
+    --line:#1e302e;
+    --panel:#0f201f;
+    --teal:#63cfc0;
+    --deep:#0c2624;
+    --deep2:#123a37;
+    --coral:#ff8461;
+    --paper:#f4f1ea;
+    --shadow:rgba(0,0,0,.45);
+    --bar:rgba(10,20,19,.74);
+    --fill:#c23c1f;
+    --focus:#ff8461;
+    --tint:#17332f;
   }
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#0a1413;
+  --ink:#e7f0ee;
+  --mut:#9fb2af;
+  --line:#1e302e;
+  --panel:#0f201f;
+  --teal:#63cfc0;
+  --deep:#0c2624;
+  --deep2:#123a37;
+  --coral:#ff8461;
+  --paper:#f4f1ea;
+  --shadow:rgba(0,0,0,.45);
+  --bar:rgba(10,20,19,.74);
+  --fill:#c23c1f;
+  --focus:#ff8461;
+  --tint:#17332f;
+}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+/* iPhone and iPad: follow the reader's Text Size setting */
+@supports (-webkit-touch-callout:none){html{font:-apple-system-body}}
+[hidden]{display:none !important}
+.skip{position:absolute;left:16px;top:-80px;z-index:60;background:var(--fill);color:#fff;padding:12px 18px;border-radius:999px;font-weight:600}
+.skip:focus{top:8px;color:#fff}
+body{background:var(--bg);color:var(--ink);font:1.0625rem/1.55 var(--text);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--teal);text-underline-offset:3px}
+a:hover{color:var(--coral)}
+h1,h2,h3{font-family:var(--display);line-height:1.2;text-wrap:balance;color:var(--ink)}
+[lang=bn]{font-family:"Noto Sans Bengali",var(--text);line-height:1.5}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(44px,6vw,88px)}
+.scroll{overflow-x:auto}
 
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+/* nav: the only translucent surface, since it floats over the content */
+nav{position:sticky;top:0;z-index:50;background:var(--bar);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;min-height:44px;font:700 1rem var(--display);color:var(--ink);text-decoration:none;line-height:1.15;margin-right:auto}
+.links{display:flex;gap:2px}
+.links a{display:flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-size:.94rem;padding:0 11px;border-radius:999px}
+.links a:hover{background:var(--panel)}
+.links a.on{background:var(--tint);color:var(--teal);font-weight:600}
+.theme,.menu{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.theme:hover,.menu:hover{background:var(--panel)}
+.menu{display:none;order:3}
+@media(max-width:860px){
+  .js .menu{display:grid}
+  .links{overflow-x:auto}
+  .links a{flex:none}
+  .js .links{display:none;position:absolute;top:calc(100% + 8px);right:max(5vw,16px);width:min(260px,calc(100vw - 32px));max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);overflow-y:auto;flex-direction:column;gap:0;padding:8px;background:var(--bg);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 50px var(--shadow)}
+  .js .links.show{display:flex}
+  .js .links a{font-size:1.0625rem;padding:0 14px;border-radius:14px}
+}
+@media (prefers-reduced-transparency:reduce){nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast:more){
+  nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+  :root{--mut:var(--ink);--line:var(--mut)}
+  .hero,#teaching,footer,.open{--ondeep:#fff}
+  .case,.flow li{border-color:rgba(255,255,255,.6)}
+}
 
-  body{
-    font-family:'Work Sans', sans-serif;
-    background:var(--paper);
-    color:var(--text);
-    line-height:1.7;
-    font-size:16px;
-    transition:background-color .3s, color .3s;
-  }
+/* hero */
+.hero,#teaching,footer,.open{--ondeep:#b3d6cf;--focus:#fff}
+.hero{background:radial-gradient(120% 90% at 85% 10%,var(--deep2),var(--deep));color:#eaf6f3}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero h1{color:#fff;font-size:clamp(2rem,5vw,3.4rem);font-weight:800;letter-spacing:-.02em;margin:18px 0 14px;line-height:1.1}
+.who{display:flex;align-items:center;gap:14px}
+.avatar{position:relative;width:72px;height:72px;border-radius:50%;background:#1d6d66;overflow:hidden;display:grid;place-items:center;font:700 1.3rem var(--display);color:#cdeee8;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.who .t{font-size:.95rem;color:var(--ondeep);line-height:1.4}
+.lead{font-size:1.1rem;max-width:34em;color:#d7ece8}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn.pri{background:var(--fill);color:#fff}
+.btn.pri:hover{background:#fff;color:#0b3f3b}
+.btn.gh{border-color:rgba(255,255,255,.35);color:#fff;background:transparent}
+.btn.gh:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.08)}
+.cta .btn.gh{border:1.5px solid #ff8f5c}
+.cta .btn.gh:hover{border-color:#ffb08a;background:rgba(255,143,92,.16)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 
-  a{color:var(--teal-dark); text-decoration-color:var(--rule); text-underline-offset:3px;}
-  a:hover{color:var(--coral);}
+/* classifier demo (hero picture) */
+.demo{background:rgba(5,30,28,.55);border-radius:24px;padding:clamp(16px,2.4vw,26px)}
+.demo h2{color:#fff;font-size:1.1rem;font-weight:700}
+.demo .sub{color:var(--ondeep);font-size:.9rem;margin:4px 0 14px}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.case{text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#e7f4f1;border-radius:12px;padding:10px 12px;cursor:pointer;min-height:44px;font:inherit;font-size:.92rem;line-height:1.35}
+.case small{display:block;color:var(--ondeep);font-size:.85rem;margin-top:2px;font-family:var(--text)}
+.case:hover{border-color:rgba(255,255,255,.4)}
+.case[aria-pressed=true]{background:#fff;color:#0b3f3b;border-color:#fff}
+.case[aria-pressed=true] small{color:#3d6b66}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:16px;position:relative}
+.lvl{font-size:.85rem;color:var(--ondeep);margin-bottom:8px;display:block}
+.flow ul{list-style:none;display:grid;gap:6px}
+.flow li{border-radius:10px;padding:9px 12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#cfe7e3;font-size:.92rem;display:flex;justify-content:space-between;align-items:center;gap:8px;transition:background .25s,color .25s,border-color .25s}
+.flow li.scan{border-color:rgba(255,255,255,.35)}
+.flow li.hit{background:#63cfc0;color:#062523;border-color:#63cfc0;font-weight:600}
+.flow li.hit::after{content:"✓";font-weight:700}
+#dDis li.hit{background:var(--fill);border-color:var(--fill);color:#fff}
+.flow .arrow{grid-column:1/-1;height:1px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.demo .note{font-size:.85rem;color:var(--ondeep);margin-top:14px;line-height:1.45}
+@media(max-width:520px){.cases{grid-template-columns:minmax(0,1fr)}}
 
-  h1,h2,h3,h4{ font-family:'Bitter', serif; color:var(--ink); }
+/* section heads */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px}
+.head h2{font-size:clamp(1.8rem,3.4vw,2.5rem);font-weight:800;letter-spacing:-.015em}
+.head .btn{border-color:var(--line);color:var(--teal);background:var(--bg)}
+.head .btn:hover{border-color:var(--teal)}
+.head p{color:var(--mut);max-width:40em}
+.head h2+p{margin-top:8px}
 
-  .hand{ font-family:'Caveat', cursive; }
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.about p{font-size:1.06rem;max-width:62ch}
+.about p+p{margin-top:14px}
+.interests h3{font-size:1.0625rem;margin-bottom:6px}
+.interests ul{list-style:none}
+.interests li{padding:11px 0;border-bottom:1px solid var(--line)}
+.interests li:last-child{border-bottom:0}
+@media(max-width:800px){.about{grid-template-columns:minmax(0,1fr)}}
 
-  .wrap{max-width:1080px; margin:0 auto; padding:0 2rem;}
+/* publications */
+#pubs{background:var(--panel)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.92rem;cursor:pointer}
+.chip:hover{border-color:var(--teal)}
+.chip[aria-pressed=true]{background:var(--teal);color:var(--bg);border-color:var(--teal);font-weight:600}
+.pubs{display:grid;gap:22px}
+.pub{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(18px,3vw,36px);background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.5vw,28px)}
+.pub[hidden]{display:none}
+.thumb{display:block;perspective:900px;text-decoration:none}
+.page{background:var(--paper);color:#1a1a1a;border-radius:6px;aspect-ratio:8.5/11;padding:14px 13px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 14px 30px var(--shadow);transform:rotate(-1.5deg);transition:transform .35s ease,box-shadow .35s ease;display:flex;flex-direction:column;gap:7px;overflow:hidden;position:relative}
+.thumb:hover .page,.thumb:focus-visible .page{transform:rotate(0) translateY(-6px) scale(1.03);box-shadow:0 22px 44px var(--shadow)}
+.page .pv{font-size:13px;line-height:1.2;color:#0e5e58;font-weight:600;border-bottom:1px solid #e3e3e3;padding-bottom:6px}
+.page .pt{font:700 14px/1.2 var(--display);color:#111}
+.page .pa{font-size:13px;color:#555;line-height:1.25}
+.page .ln{height:5px;border-radius:3px;background:#e7e7e7}
+.page .ln.s{width:70%}
+.page img,.page svg{border:1px solid #eee;border-radius:3px;margin:2px 0;background:#fff}
+.page .ol{position:absolute;inset:auto 0 0 0;padding:8px;background:linear-gradient(transparent,var(--paper) 40%);font-size:13px;font-weight:600;color:#0e5e58;text-align:center}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.pill{font-size:.85rem;font-weight:600;border-radius:999px;padding:3px 11px;background:var(--tint);color:var(--teal)}
+.pub h3{font-size:clamp(1.15rem,2vw,1.4rem);font-weight:700;margin-bottom:8px}
+.pub h3 a{color:inherit;text-decoration:none}
+.pub h3 a:hover{color:var(--coral)}
+.auth{color:var(--mut);font-size:.95rem}
+.auth b{color:var(--ink)}
+.venue{font-size:.92rem;color:var(--mut);font-style:italic;margin-top:2px}
+.sum{margin-top:12px;max-width:68ch}
+.nums{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:16px}
+.nums div{line-height:1.2}
+.nums b{font:800 1.5rem var(--display);color:var(--teal);display:block}
+.nums span{font-size:.84rem;color:var(--mut)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.acts .btn{border-color:var(--line);color:var(--ink);background:transparent}
+.acts .btn:hover{border-color:var(--teal);color:var(--teal)}
+.acts .btn.go{background:var(--tint);border-color:transparent;color:var(--teal)}
+.acts .btn.go:hover{background:var(--teal);color:var(--bg)}
+.bib{margin-top:14px}
+.bib summary{cursor:pointer;color:var(--mut);font-size:.94rem;min-height:44px;display:flex;align-items:center;gap:8px;width:fit-content;list-style:none}
+.bib summary::-webkit-details-marker{display:none}
+.bib summary::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s}
+.bib[open] summary::before{transform:rotate(45deg)}
+.bib summary:hover{color:var(--teal)}
+.bib pre{margin-top:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;line-height:1.5;overflow-x:auto;white-space:pre}
+.bib button{margin-top:8px}
+.credit{font-size:.85rem;color:var(--mut);margin-top:10px}
+.wip{border:1px dashed var(--teal);border-radius:20px;padding:20px 24px}
+.wip h3{font-size:1.1rem;margin-bottom:4px}
+.wip p{color:var(--mut)}
+.empty{color:var(--mut);padding:12px 0}
+@media(max-width:700px){.pub{grid-template-columns:minmax(0,1fr)}.thumb{max-width:210px}}
 
-  /* ============ NAV ============ */
-  nav{
-    position:sticky; top:0; z-index:200;
-    background:var(--paper);
-    border-bottom:1px solid var(--rule);
-  }
-  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:60px; }
-  nav .brand{ font-family:'Bitter', serif; font-weight:700; font-size:1.05rem; color:var(--ink); text-decoration:none; }
-  nav ul{ list-style:none; display:flex; gap:1.7rem; margin-left:auto; }
-  .nav-right{ display:flex; align-items:center; gap:.6rem; margin-left:1.6rem; }
-  .theme-btn{
-    font-family:'Work Sans', sans-serif;
-    font-size:.82rem;
-    color:var(--ink);
-    background:transparent;
-    border:1px solid var(--rule);
-    border-radius:2px;
-    padding:.35rem .75rem;
-    cursor:pointer;
-    transition:border-color .2s, color .2s;
-    white-space:nowrap;
-  }
-  .theme-btn:hover{ border-color:var(--coral); color:var(--coral); }
-  .theme-btn:focus-visible{ outline:2px solid var(--teal); outline-offset:2px; }
-  nav a{ text-decoration:none; font-size:.92rem; color:var(--muted); padding:.3rem 0; border-bottom:1px solid transparent; }
-  nav a:hover{ color:var(--coral); border-bottom-color:var(--coral); }
-  .nav-toggle{ display:none; background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--ink); }
+/* experience timeline */
+.tl{list-style:none;display:grid;gap:0;border-left:2px solid var(--line);margin-left:6px}
+.tl li{position:relative;padding:0 0 30px 28px}
+.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--teal)}
+.tl>li.now::before{background:var(--teal)}
+.tl .when{font-size:.88rem;color:var(--mut)}
+.tl h3{font-size:1.15rem;margin:2px 0 2px}
+.tl .org{color:var(--teal);font-weight:600;font-size:.95rem}
+.tl ul{margin:8px 0 0 18px;max-width:68ch}
+.tl ul li{padding:0;margin-bottom:4px}
+.tl ul li::before{display:none}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
 
-  /* ============ HEADER ============ */
-  header.top{
-    padding:3.4rem 2rem 2.6rem;
-    max-width:1080px;
-    margin:0 auto;
-    position:relative;
-  }
-  header.top h1{
-    font-size:2.7rem;
-    font-weight:800;
-    letter-spacing:-.01em;
-  }
-  header.top .role{
-    font-size:1.05rem;
-    color:var(--muted);
-    margin-top:.5rem;
-    max-width:520px;
-  }
+/* teaching */
+#teaching{background:var(--deep);color:#e3f2ef}
+#teaching h2,#teaching h3{color:#fff}
+#teaching .head p{color:var(--ondeep)}
+.courses{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,64px)}
+.courses li{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.courses b{font:600 1.0625rem/1.3 var(--display);color:#fff;display:block}
+.courses span{font-size:.94rem;color:var(--ondeep)}
+@media(max-width:620px){.courses{grid-template-columns:minmax(0,1fr)}}
 
-  /* ============ LAYOUT ============ */
-  .layout{
-    max-width:1080px;
-    margin:0 auto;
-    padding:0 2rem 1rem;
-    display:grid;
-    grid-template-columns: 260px 1fr;
-    gap:3rem;
-    align-items:start;
-  }
+/* education */
+.edu{display:grid;gap:0}
+.edu .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.edu h3{font-size:1.05rem}
+.edu .where{color:var(--mut);font-size:.92rem}
+.edu .num{font-weight:600;color:var(--teal);white-space:nowrap}
+.edu .rank{display:inline-block;margin-top:6px;font-size:.88rem;background:var(--tint);color:var(--teal);border-radius:999px;padding:2px 10px;font-weight:600}
 
-  /* ---- Sidebar ---- */
-  aside.profile{ position:sticky; top:84px; }
+/* skills */
+.skills{display:grid;gap:14px}
+.skills div{display:grid;grid-template-columns:160px minmax(0,1fr);gap:10px}
+.skills b{font:600 .95rem var(--display);color:var(--teal)}
+@media(max-width:520px){.skills div{grid-template-columns:minmax(0,1fr);gap:2px}}
 
-  .polaroid{
-    background:var(--polaroid);
-    padding:.7rem .7rem 2.2rem;
-    box-shadow:0 3px 10px rgba(30,43,38,.18);
-    transform:rotate(-2.5deg);
-    max-width:230px;
-    margin:0 auto 1rem;
-    position:relative;
-  }
-  .polaroid .tape{
-    position:absolute; top:-10px; left:50%;
-    transform:translateX(-50%) rotate(-3deg);
-    width:70px; height:22px;
-    background:var(--tape);
-    border:1px solid rgba(200,145,47,.4);
-  }
-  .polaroid .shot{
-    width:100%; aspect-ratio:1/1;
-    background:var(--paper-2);
-    display:flex; align-items:center; justify-content:center;
-    overflow:hidden;
-    position:relative;
-  }
-  .polaroid .shot img{ width:100%; height:100%; object-fit:cover; display:block; filter:sepia(.12) contrast(1.02); }
-  .polaroid .cap{
-    font-family:'Caveat', cursive;
-    font-size:1.15rem;
-    color:var(--muted);
-    text-align:center;
-    margin-top:.6rem;
-  }
+/* projects */
+#projects{background:var(--panel)}
+.projs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
+.proj{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.proj h3{font-size:1.05rem}
+.proj p{color:var(--mut);font-size:.94rem;flex:1}
+.proj .tech{font-size:.85rem;color:var(--teal);font-weight:600}
 
-  .contact-block{ text-align:center; margin-bottom:1.6rem; }
-  .contact-block h2{ font-size:1.25rem; }
-  .contact-block .dept{ font-size:.85rem; color:var(--muted); margin-top:.15rem; }
-  .contact-block ul{ list-style:none; margin-top:1rem; font-size:.9rem; }
-  .contact-block li{ padding:.25rem 0; display:flex; align-items:center; justify-content:center; gap:.5rem; }
-  .contact-block .ico{ color:var(--teal); flex-shrink:0; }
+/* honors + now */
+.honors{list-style:none}
+.honors li{padding:12px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}
+.honors b{font-weight:600}
+.honors span{color:var(--mut);font-size:.92rem;grid-column:1/-1}
+.honors .yr{color:var(--teal);font-weight:600;font-size:.9rem;grid-column:auto}
+.nowbox{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
+.nowbox h3{font-size:1.2rem;margin-bottom:4px}
+.nowbox .d{color:var(--mut);font-size:.9rem;margin-bottom:12px}
+.nowbox ul{margin-left:18px;display:grid;gap:8px}
+.open{margin-top:18px;background:var(--deep);color:#e3f2ef;border-radius:20px;padding:22px 24px}
+.open h3{color:#fff;font-size:1.1rem;margin-bottom:6px}
+.open a{color:#8fe3d6;overflow-wrap:anywhere}
 
-  .btn-cv{
-    display:block; text-align:center;
-    margin:0 auto 1.4rem;
-    max-width:220px;
-    background:var(--ink);
-    color:var(--paper);
-    font-size:.88rem;
-    text-decoration:none;
-    padding:.65rem 1rem;
-    border-radius:2px;
-  }
-  .btn-cv:hover{ background:var(--coral); color:#fff; }
+/* footer */
+footer{background:var(--deep);color:#cfe7e3;border-top:1px solid rgba(255,255,255,.08)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:end}
+footer h2{color:#fff;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;max-width:16em}
+footer .flinks{display:flex;flex-wrap:wrap;gap:10px}
 
-  .pin-note{
-    background:var(--card);
-    border:1px solid var(--rule);
-    padding:.9rem 1rem;
-    font-size:.84rem;
-    color:var(--muted);
-    position:relative;
-    transform:rotate(1deg);
-  }
-  .pin-note::before{
-    content:"";
-    position:absolute; top:-6px; left:50%; transform:translateX(-50%);
-    width:10px; height:10px; border-radius:50%;
-    background:var(--coral);
-    box-shadow:0 1px 2px rgba(0,0,0,.3);
-  }
-  .pin-note strong{ color:var(--ink); display:block; margin-bottom:.3rem; font-family:'Bitter',serif; font-size:.92rem;}
+/* back to top: appears once the first screen has scrolled away */
+.totop{position:fixed;z-index:40;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--teal);border:1px solid var(--line);box-shadow:0 8px 24px var(--shadow);transition:opacity .2s,visibility .2s}
+.totop:hover{background:var(--tint);color:var(--teal)}
+.js .totop{opacity:0;visibility:hidden}
+.js .totop.show{opacity:1;visibility:visible}
+@media(max-width:860px){#contact{padding-bottom:88px}}
+@media print{.totop{display:none}}
 
-  /* ---- Main column ---- */
-  main.feed{ padding-bottom:1rem; }
-
-  .section{
-    scroll-margin-top:84px;
-    margin-bottom:3.4rem;
-  }
-  .section h2{
-    font-size:1.55rem;
-    display:inline-block;
-    position:relative;
-    margin-bottom:1.3rem;
-  }
-  .section h2::after{
-    content:"";
-    display:block;
-    width:100%; height:6px;
-    margin-top:.15rem;
-    background:
-      linear-gradient(90deg, var(--mustard) 60%, transparent 0) repeat-x;
-    background-size:10px 3px;
-    opacity:.7;
-  }
-
-  .lede{ max-width:640px; }
-  .lede::first-letter{
-    font-family:'Bitter', serif; font-weight:800;
-    font-size:3rem; float:left; line-height:.8;
-    padding-right:.45rem; margin-top:.1rem;
-    color:var(--teal);
-  }
-
-  .margin-note{
-    font-family:'Caveat', cursive;
-    font-size:1.2rem;
-    color:var(--coral);
-    display:block;
-    margin:.3rem 0 0 .2rem;
-  }
-
-  /* Education: transcript-style list, not cards */
-  .transcript{ max-width:700px; }
-  .t-row{
-    display:flex; justify-content:space-between; align-items:baseline;
-    gap:1rem;
-    padding:.9rem 0;
-    border-bottom:1px dotted var(--rule);
-  }
-  .t-row .what h3{ font-size:1.08rem; }
-  .t-row .what .where{ font-size:.85rem; color:var(--muted); margin-top:.15rem; }
-  .t-row .num{ white-space:nowrap; font-weight:600; color:var(--teal-dark); font-size:.95rem; }
-
-  /* Experience: light cards, slight rotation variance */
-  .job{
-    background:var(--card);
-    border:1px solid var(--rule);
-    padding:1.4rem 1.6rem;
-    margin-bottom:1.1rem;
-    max-width:760px;
-  }
-  .job:nth-child(odd){ transform:rotate(-.4deg); }
-  .job:nth-child(even){ transform:rotate(.35deg); }
-  .job h3{ font-size:1.1rem; }
-  .job .meta{ font-size:.85rem; color:var(--muted); margin:.25rem 0 .8rem; }
-  .job ul{ margin-left:1.2rem; }
-  .job li{ margin-bottom:.4rem; font-size:.94rem; }
-
-  /* Research */
-  .paper{
-    border-left:3px solid var(--teal);
-    padding:.3rem 0 .3rem 1.2rem;
-    margin-bottom:1.8rem;
-    max-width:760px;
-  }
-  .paper h3{ font-size:1.1rem; }
-  .paper .meta{ font-size:.84rem; color:var(--muted); margin:.25rem 0 .7rem; }
-  .paper ul{ margin-left:1.2rem; margin-bottom:.6rem; }
-  .paper li{ font-size:.93rem; margin-bottom:.35rem; }
-  .paper .status{ font-size:.82rem; color:var(--muted); font-style:italic; }
-  .paper .dl{ font-size:.85rem; margin-left:.6rem; }
-
-  .interests-line{ max-width:700px; font-size:.95rem; color:var(--muted); margin-top:.6rem; }
-  .interests-line strong{ color:var(--text); }
-
-  /* Skills: flowing list not boxed grid */
-  .toolbox{ display:flex; flex-direction:column; gap:1rem; max-width:760px; }
-  .tool-row{ display:flex; gap:1rem; flex-wrap:wrap; align-items:baseline; }
-  .tool-row .label{ font-family:'Bitter', serif; font-weight:700; font-size:.92rem; min-width:150px; color:var(--teal-dark); }
-  .tool-row .items{ color:var(--text); font-size:.94rem; }
-
-  /* Projects: scrapbook cards, slight rotation, torn corner */
-  .projects-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-    gap:1.4rem;
-    margin-top:.5rem;
-  }
-  .proj{
-    background:var(--card);
-    border:1px solid var(--rule);
-    padding:1.2rem 1.3rem;
-    position:relative;
-    overflow:hidden;
-    opacity:0;
-    transform:translateY(28px);
-    transition:opacity .6s ease, transform .6s ease, box-shadow .25s ease, border-color .25s ease;
-    transition-delay:calc(var(--i, 0) * 90ms);
-  }
-  .proj::before{
-    content:"";
-    position:absolute; left:0; top:0;
-    width:100%; height:3px;
-    background:var(--teal);
-    transform:scaleX(0);
-    transform-origin:left;
-    transition:transform .35s ease;
-  }
-  .proj.in{ opacity:1; transform:none; }
-  .proj.in:hover{
-    transform:translateY(-6px);
-    transition-delay:0s;
-    border-color:var(--teal);
-    box-shadow:0 10px 22px rgba(30,43,38,.16);
-  }
-  .proj:hover::before{ transform:scaleX(1); }
-  .proj h3{ font-size:1rem; margin-bottom:.4rem; }
-  .proj p{ font-size:.87rem; color:var(--muted); margin-bottom:.7rem; }
-  .proj .tech{ font-size:.76rem; color:var(--teal-dark); margin-bottom:.6rem; }
-  .proj a.repo{ font-size:.82rem; font-weight:600; }
-
-  /* Achievements: simple checklist, human */
-  .list-honest{ max-width:660px; }
-  .list-honest li{ list-style:none; padding:.6rem 0; border-bottom:1px dotted var(--rule); font-size:.95rem; }
-  .list-honest li .t{ font-weight:600; color:var(--ink); }
-  .list-honest li .d{ color:var(--muted); font-size:.87rem; }
-
-  /* Now section */
-  .now-box{
-    background:var(--card);
-    border:1px dashed var(--rule);
-    padding:1.3rem 1.5rem;
-    max-width:640px;
-  }
-  .now-box ul{ margin-left:1.2rem; margin-top:.5rem; }
-  .now-box li{ font-size:.93rem; margin-bottom:.4rem; }
-
-  /* ============ FOOTER / COLOPHON ============ */
-  footer{
-    margin-top:2rem;
-    border-top:1px solid var(--rule);
-    padding:2.4rem 2rem 3rem;
-  }
-  footer .wrap{ max-width:700px; }
-  footer p{ font-size:.87rem; color:var(--muted); margin-bottom:.7rem; }
-  footer .links{ font-size:.87rem; margin-bottom:1.2rem; }
-  footer .links a{ margin-right:1.2rem; }
-
-  @media (max-width:900px){
-    .layout{ grid-template-columns:1fr; }
-    aside.profile{ position:static; max-width:280px; margin:0 auto 2rem; }
-    nav ul{
-      position:fixed; top:60px; left:0; right:0;
-      background:var(--paper);
-      border-bottom:1px solid var(--rule);
-      flex-direction:column; gap:0;
-      max-height:0; overflow:hidden;
-      transition:max-height .3s;
-    }
-    nav ul.open{ max-height:400px; }
-    nav ul li a{ display:block; padding:.8rem 2rem; border-bottom:1px solid var(--paper-2); }
-    .nav-toggle{ display:block; }
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    *{ transition:none !important; }
-    .proj{ opacity:1; transform:none; }
-  }
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important;animation:none !important}
+  .page{transform:none}
+}
 </style>
 </head>
 <body>
 
-<nav>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#top">Aninda Roy Dhruba</a>
-    <ul id="navList">
-      <li><a href="#about">About</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#now">Now</a></li>
-    </ul>
-    <div class="nav-right">
-      <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false">☾ Dark mode</button>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+    <div class="links" id="links">
+      <a href="#about">About</a>
+      <a href="#pubs">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#projects">Projects</a>
+      <a href="#now">Now</a>
+      <a href="#contact">Contact</a>
     </div>
+    <button class="menu" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch to dark mode">
+      <svg id="themeIco" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
   </div>
 </nav>
 
-<header class="top" id="top">
-  <h1>Aninda Roy Dhruba</h1>
-  <p class="role">Lecturer, Dept. of CSE, Northern University Bangladesh. CUET grad. I mostly think about how machines misread language, and how to teach that clearly to a room of undergrads at 9am.</p>
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <div class="who">
+        <div class="avatar" aria-hidden="true">AR<img src="assets/profile.jpg" alt="" onerror="this.remove()" style="position:absolute;inset:0"></div>
+        <div class="t">Lecturer, Dept. of CSE<br>Northern University Bangladesh</div>
+      </div>
+      <h1>Aninda Roy Dhruba</h1>
+      <p class="lead">I study how AI can read medical language and images reliably, especially in Bengali, where good data is scarce.</p>
+      <div class="cta">
+        <a class="btn gh" href="assets/Aninda_Roy_Dhruba_CV.pdf" target="_blank" rel="noopener">CV</a>
+        <a class="btn gh" href="https://scholar.google.com/citations?user=kiLhyQgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        <a class="btn gh" href="https://github.com/D-R0Y" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <section class="demo" aria-labelledby="demoTitle">
+      <h2 id="demoTitle">How my thesis model thinks, like a doctor</h2>
+      <p class="sub">Pick a symptom description. The model first picks the specialist, then the disease inside that specialty.</p>
+      <div class="cases" id="cases">
+        <button class="case" type="button" data-i="0" aria-pressed="true"><span lang="bn">তিন দিন ধরে জ্বর আর শুকনো কাশি, শ্বাস নিতে কষ্ট হচ্ছে</span><small>Fever and dry cough for three days, hard to breathe</small></button>
+        <button class="case" type="button" data-i="1" aria-pressed="false"><span lang="bn">গায়ে লাল চাকা চাকা দাগ, খুব চুলকায় আর ছড়িয়ে পড়ছে</span><small>Itchy red ring-like patches that keep spreading</small></button>
+        <button class="case" type="button" data-i="2" aria-pressed="false"><span lang="bn">খাওয়ার পর বুক জ্বালাপোড়া করে, টক ঢেকুর ওঠে</span><small>Burning chest after meals, sour burps</small></button>
+        <button class="case" type="button" data-i="3" aria-pressed="false"><span lang="bn">মাথার এক পাশে তীব্র ব্যথা, আলো সহ্য হয় না</span><small>Sharp pain on one side of the head, light hurts</small></button>
+      </div>
+      <div class="flow">
+        <div>
+          <span class="lvl">Level 1: which specialist?</span>
+          <ul id="dSpec">
+            <li>Pulmonology</li>
+            <li>Dermatology</li>
+            <li>Gastroenterology</li>
+            <li>Neurology</li>
+          </ul>
+        </div>
+        <div>
+          <span class="lvl">Level 2: which disease?</span>
+          <ul id="dDis">
+            <li>Pneumonia</li>
+            <li>Asthma</li>
+            <li>Tuberculosis</li>
+          </ul>
+        </div>
+      </div>
+      <p class="sr" id="demoSay" role="status"></p>
+      <p class="note">An example illustration of my thesis work, not live model output.</p>
+    </section>
+  </div>
 </header>
 
-<div class="wrap layout">
+<main id="main">
 
-  <!-- SIDEBAR -->
-  <aside class="profile">
-    <div class="polaroid">
-      <div class="tape"></div>
-      <div class="shot">
-        <img src="assets/profile.jpg" alt="Photo of Aninda Roy Dhruba">
-      </div>
-      <div class="cap">probably after a hectic day</div>
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <div class="head"><h2>About</h2></div>
+      <p>I finished my undergrad in Computer Science and Engineering at CUET in August 2025, and a few weeks later I was standing in front of a classroom as a Lecturer at Northern University Bangladesh, which is a faster turnaround than I expected. I'm still getting used to being called "Sir" by people roughly my own age.</p>
+      <p>Most of what I care about research-wise sits somewhere between language and medicine. My thesis built a hierarchical disease classifier for Bengali patient descriptions, and at Learnify Research Lab I worked on how bias creeps into language models and what, if anything, we can actually do about it. Both are now published. Lately I've been testing whether medical vision-language models really look at the X-ray they're asked about.</p>
     </div>
-
-    <div class="contact-block">
-      <h2>Aninda Roy Dhruba</h2>
-      <div class="dept">Dept. of CSE · Northern University Bangladesh</div>
+    <div class="interests">
+      <h3>What I keep coming back to</h3>
       <ul>
-        <li><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3z"/><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg><a href="https://scholar.google.com/citations?user=kiLhyQgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
-        <li><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><a href="https://github.com/D-R0Y" target="_blank" rel="noopener">github.com/D-R0Y</a></li>
-        <li><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Chittagong, Bangladesh</span></li>
+        <li>Medical AI</li>
+        <li>Evaluating medical vision-language models</li>
+        <li>Trustworthy and reliable AI</li>
+        <li>Low-resource Bengali medical NLP</li>
+        <li>Fairness and bias in NLP</li>
+        <li>Multimodal ML</li>
+        <li>Clinical decision support</li>
+        <li>Reinforcement learning</li>
       </ul>
     </div>
+  </div>
+</section>
 
-    <a class="btn-cv" href="assets/Aninda_Roy_Dhruba_CV.pdf" target="_blank" rel="noopener">View my CV</a>
-
-    <div class="pin-note">
-      <strong>Open to</strong>
-      PhD opportunities and research collaborations in NLP and healthcare AI. Email is the fastest way to reach me.
-    </div>
-  </aside>
-
-  <!-- MAIN -->
-  <main class="feed">
-
-    <section class="section" id="about">
-      <h2>About</h2>
-      <p class="lede">I finished my undergrad in Computer Science and Engineering at CUET in August 2025, and a few weeks later I was standing in front of a classroom as a Lecturer at Northern University Bangladesh — which is a faster turnaround than I expected, and I'm still getting used to being called "Sir" by people roughly my own age.</p>
-      <p style="margin-top:.9rem; max-width:640px;">Most of what I care about research-wise sits somewhere between NLP and medicine — right now that means hierarchical disease classification from patient conversations, and separately, trying to understand how bias creeps into language models and what, if anything, we can actually do about it. Both of those papers are now published.</p>
-    </section>
-
-    <section class="section" id="education">
-      <h2>Education</h2>
-      <div class="transcript">
-        <div class="t-row">
-          <div class="what">
-            <h3>B.Sc. in Computer Science &amp; Engineering</h3>
-            <div class="where">Chittagong University of Engineering and Technology (CUET)</div>
-          </div>
-          <div class="num">Feb 2020 – Aug 2025 · CGPA 3.89/4.00</div>
-        </div>
-        <div class="t-row">
-          <div class="what">
-            <h3>Higher Secondary Certificate</h3>
-            <div class="where">Sonar Bangla College, Cumilla</div>
-          </div>
-          <div class="num">June 2019 · GPA 5.00/5.00</div>
-        </div>
-        <div class="t-row">
-          <div class="what">
-            <h3>Secondary School Certificate</h3>
-            <div class="where">Barura Haji Nowab Ali Pilot High School, Cumilla</div>
-          </div>
-          <div class="num">Apr 2017 · GPA 5.00/5.00</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="experience">
-      <h2>Experience</h2>
-
-      <div class="job">
-        <h3>Lecturer</h3>
-        <div class="meta">Dept. of CSE, Northern University Bangladesh · Aug 2025 – Present</div>
-        <ul>
-          <li>Teach Data Structures, OOP with Java, Computer Networks, Microprocessor &amp; Assembly Language Programming, and System Analysis &amp; Design, Artificial Intelligence, Structured Programming Language</li>
-          <li>Write my own course material and exams instead of recycling old slide decks, which takes longer but I think is worth it</li>
-          <li>Advise a handful of students on their own projects and early research attempts</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <h3>Industrial Attachment</h3>
-        <div class="meta">RedDot Digital Limited, Dhaka · Dec 2024 – Jan 2025</div>
-        <ul>
-          <li>My first real look at how software actually ships — SDLC on paper is tidy, in practice it's a lot of Slack messages</li>
-          <li>Sat in on QA and deployment processes, took notes I still refer back to when teaching</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" id="research">
-      <h2>Research</h2>
-
-      <div class="paper">
-        <h3>Hierarchical Symptom-Based Disease Classification</h3>
-        <div class="meta">Undergraduate thesis · Jun 2024 – Jul 2025 · with Dr. Muhammad Ibrahim Khan, Professor, Dept. of CSE, CUET</div>
-        <ul>
-          <li>Built a dataset of patient conversations covering 16 diseases across 4 medical specializations, mostly by hand at first</li>
-          <li>Designed a hierarchical classifier with a custom loss function, then fine-tuned domain-specific transformer models on top of it</li>
-        </ul>
-        <span class="status">Published at ICCIT</span>
-        <a class="dl" href="papers/hierarchical-disease-classification.pdf" download>— read the paper</a>
-      </div>
-
-      <div class="paper">
-        <h3>Bias Detection &amp; Mitigation in NLP</h3>
-        <div class="meta">Research Associate, Learnify Research Lab · May 2025 – Feb 2026</div>
-        <ul>
-          <li>Working through 17 distinct categories of bias that show up in NLP systems — more than I expected going in</li>
-          <li>Writing a comparative survey of the detection and mitigation methods people are actually using, versus what's just cited a lot</li>
-        </ul>
-        <span class="status">Published in Elsevier's Array journal</span>
-        <a class="dl" href="papers/bias-nlp-survey.pdf" download>— read the paper</a>
-      </div>
-
-      <div class="paper">
-        <h3>Electric Load Forecasting Using Time Series Analysis</h3>
-        <div class="meta">Research Collaborator · Mar – Jun 2025 · with Md. Kamrul Hasan, Dept. of CSE, CUET</div>
-        <ul>
-          <li>Scraped and cleaned PGCB's electrical load data going back to 2016</li>
-          <li>Tried a handful of forecasting approaches before landing on one that got MAPE down to 1.09%, which I was genuinely pleased about</li>
-        </ul>
-      </div>
-
-      <p class="interests-line"><strong>What I keep coming back to:</strong> natural language processing, applied machine learning, reinforcement learning, bias and fairness in AI, and medical applications of all of the above.</p>
-    </section>
-
-    <section class="section" id="skills">
-      <h2>Skills</h2>
-      <div class="toolbox">
-        <div class="tool-row"><span class="label">Languages</span><span class="items">C/C++, Java, Python, JavaScript</span></div>
-        <div class="tool-row"><span class="label">ML &amp; deep learning</span><span class="items">PyTorch, TensorFlow, scikit-learn, transformers (BERT/GPT-style architectures), CNNs, RNNs</span></div>
-        <div class="tool-row"><span class="label">Web</span><span class="items">Next.js, Node.js, Flask, HTML/CSS, REST APIs</span></div>
-        <div class="tool-row"><span class="label">Data</span><span class="items">Pandas, NumPy, Matplotlib/Seaborn, Jupyter, statistical modeling</span></div>
-        <div class="tool-row"><span class="label">Tools</span><span class="items">Git, Docker, GitHub Actions, Linux</span></div>
-        <div class="tool-row"><span class="label">Databases</span><span class="items">MySQL, MongoDB, Firebase</span></div>
-      </div>
-    </section>
-
-    <section class="section" id="projects">
-      <h2>Things I've built</h2>
-      <div class="projects-grid">
-
-        <div class="proj" style="--i:0">
-          <h3>FreeToWork</h3>
-          <p>A service marketplace — people post jobs, professionals bid on them, everyone gets real-time notifications instead of refreshing a page.</p>
-          <div class="tech">Next.js · MongoDB · REST</div>
-          <a class="repo" href="https://github.com/D-R0Y" target="_blank" rel="noopener">Source on GitHub →</a>
-        </div>
-
-        <div class="proj" style="--i:1">
-          <h3>Maven</h3>
-          <p>A mobile e-learning app with a coin-based reward system and a dashboard for instructors to actually see how students are doing.</p>
-          <div class="tech">Flutter · Firebase · Firestore</div>
-          <a class="repo" href="https://github.com/D-R0Y" target="_blank" rel="noopener">Source on GitHub →</a>
-        </div>
-
-        <div class="proj" style="--i:2">
-          <h3>Diabetic Retinopathy Detection</h3>
-          <p>Compared five CNN architectures for screening retinal scans, wrapped the best ensemble in a simple Flask interface.</p>
-          <div class="tech">TensorFlow · Keras · OpenCV · Flask</div>
-          <a class="repo" href="https://github.com/D-R0Y" target="_blank" rel="noopener">Source on GitHub →</a>
-        </div>
-
-        <div class="proj" style="--i:3">
-          <h3>Discord 1v1 Challenge Bot</h3>
-          <p>Built this mostly for my own friend group — pulls Codeforces problems for live duels and keeps a leaderboard nobody asked for but everyone checks.</p>
-          <div class="tech">Python · Discord.py · Codeforces API</div>
-          <a class="repo" href="https://github.com/D-R0Y" target="_blank" rel="noopener">Source on GitHub →</a>
-        </div>
-
-        <div class="proj" style="--i:4">
-          <h3>Car Rental Management System</h3>
-          <p>An OOP coursework project that got more elaborate than it needed to — vehicle tracking, billing, the works.</p>
-          <div class="tech">Java · Design Patterns</div>
-          <a class="repo" href="https://github.com/D-R0Y" target="_blank" rel="noopener">Source on GitHub →</a>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="section" id="achievements">
-      <h2>A few other things</h2>
-      <ul class="list-honest">
-        <li><span class="t">Dean's List, CUET</span> — <span class="d">kept CGPA above 3.75 the whole way through</span></li>
-        <li><span class="t">UNLP Shared Task 2024</span> — <span class="d">placed 5th in two tracks</span></li>
-        <li><span class="t">Competitive programming</span> — <span class="d">750+ problems solved across Codeforces, LeetCode, HackerRank</span></li>
-        <li><span class="t">Bangladesh Chemistry Olympiad, 2018</span> — <span class="d">18th, Cumilla regional round</span></li>
-        <li><span class="t">Creative Talent Search Competition, 2019</span> — <span class="d">1st in Mathematics &amp; ICT, Cumilla regional round</span></li>
-      </ul>
-    </section>
-
-    <section class="section" id="now">
-      <h2>Now</h2>
-      <div class="now-box">
-        <p>What's actually on my desk this month:</p>
-        <ul>
-          <li>Preparing all the documents for my PhD applications</li>
-          <li>Participating in a 2nd Bangla NLP shared task</li>
-          <li>Working on three research projects related to healthcare and the intersection of AI</li>
-        </ul>
-      </div>
-    </section>
-
-  </main>
-</div>
-
-<footer id="contact">
+<section class="band" id="pubs">
   <div class="wrap">
-    <p class="links">
-      <a href="mailto:anindaroydhruv@gmail.com">Email me</a>
-      <a href="https://github.com/D-R0Y" target="_blank" rel="noopener">GitHub</a>
-      <a href="assets/Aninda_Roy_Dhruba_CV.pdf" target="_blank" rel="noopener">CV</a>
-      <a href="#top">Back to top</a>
-    </p>
+    <div class="head">
+      <div>
+        <h2>Publications</h2>
+        <p>Every paper listed on my <a href="https://scholar.google.com/citations?user=kiLhyQgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile</a>. Tap a cover to open the paper.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter publications">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-f="medical" aria-pressed="false">Medical AI</button>
+        <button class="chip" type="button" data-f="bangla" aria-pressed="false">Bengali NLP</button>
+        <button class="chip" type="button" data-f="fairness" aria-pressed="false">Fairness</button>
+        <button class="chip" type="button" data-f="llm" aria-pressed="false">LLMs</button>
+      </div>
+    </div>
+
+    <div class="pubs" id="pubList">
+
+      <article class="pub" data-tags="fairness llm">
+        <a class="thumb" href="https://doi.org/10.1016/j.array.2026.100773" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <div class="page">
+            <div class="pv">Array · Elsevier · 2026</div>
+            <div class="pt">A review of fairness challenges in natural language processing</div>
+            <div class="pa">Zadid, Jahin, Dhruba, Tanim, et al.</div>
+            <img src="assets/papers/fairness-nlp-array-fig1.jpg" alt="Figure 1 of the paper: a framework running from bias sources through detection, mitigation and evaluation to societal impact" loading="lazy" onerror="this.remove()">
+            <div class="ln"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div>
+            <div class="ol">Open access</div>
+          </div>
+        </a>
+        <div>
+          <div class="meta"><span class="pill">Journal article</span><span class="pill">Open access</span><span class="pill">2026</span></div>
+          <h3><a href="https://doi.org/10.1016/j.array.2026.100773" target="_blank" rel="noopener">A review of fairness challenges in natural language processing</a></h3>
+          <p class="auth">T. H. Zadid, S. M. Jahin, <b>A. R. Dhruba</b>, S. A. Tanim, A. M. Hamja, M. R. Hasan, M. S. U. Miah, M. I. Islam, A. A. Mansur</p>
+          <p class="venue">Array, vol. 30, article 100773, Elsevier, 2026</p>
+          <p class="sum">A review of 121 studies on bias in NLP. It proposes a taxonomy of 18 bias types, maps each to where it enters the NLP lifecycle, and compares how people detect and mitigate bias in practice, including in large language models. I worked on the idea and the methodology.</p>
+          <div class="nums">
+            <div><b>121</b><span>studies reviewed</span></div>
+            <div><b>18</b><span>bias types in the taxonomy</span></div>
+            <div><b>5</b><span>citations on Scholar, Dec 2026</span></div>
+          </div>
+          <div class="acts">
+            <a class="btn go" href="https://doi.org/10.1016/j.array.2026.100773" target="_blank" rel="noopener">Read on ScienceDirect</a>
+          </div>
+          <details class="bib"><summary>Cite this paper (BibTeX)</summary>
+<pre>@article{zadid2026fairness,
+  title   = {A review of fairness challenges in natural language processing},
+  author  = {Zadid, Talukder Hasnat and Jahin, Shahidul Morsalin and Dhruba, Aninda Roy and Tanim, Sharia Arfin and Hamja, Abdullah Muhammad and Hasan, Md. Rakib and Miah, Md Saef Ullah and Islam, Md. Imamul and Mansur, Ahmed Al},
+  journal = {Array},
+  volume  = {30},
+  pages   = {100773},
+  year    = {2026},
+  publisher = {Elsevier},
+  doi     = {10.1016/j.array.2026.100773}
+}</pre>
+            <button class="btn copy" type="button">Copy BibTeX</button>
+          </details>
+          <p class="credit">Cover figure: Fig. 1 of the paper, published under CC BY 4.0.</p>
+        </div>
+      </article>
+
+      <article class="pub" data-tags="medical bangla">
+        <a class="thumb" href="https://doi.org/10.1109/ICCIT68739.2025.11490184" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <div class="page">
+            <div class="pv">IEEE ICCIT 2025 · Cox's Bazar</div>
+            <div class="pt">Deep Learning Approach for Hierarchical Disease Classification from Bengali Text Symptoms</div>
+            <div class="pa">Dhruba, Khan, Dhar</div>
+            <svg viewBox="0 0 200 92" role="img" aria-label="Diagram: a symptom text splits into specialties, then into diseases">
+              <rect x="70" y="6" width="60" height="16" rx="3" fill="#0e5e58"/><text x="100" y="17.5" text-anchor="middle" font-size="9" fill="#fff" font-family="Inter,sans-serif">Symptoms</text>
+              <path d="M100 22 V30 M30 30 H170 M30 30 V38 M100 30 V38 M170 30 V38" stroke="#9bb" fill="none"/>
+              <rect x="5" y="38" width="50" height="14" rx="3" fill="#cfeae6"/><rect x="75" y="38" width="50" height="14" rx="3" fill="#d8492a"/><rect x="145" y="38" width="50" height="14" rx="3" fill="#cfeae6"/>
+              <text x="100" y="48" text-anchor="middle" font-size="8" fill="#fff" font-family="Inter,sans-serif">Specialty</text>
+              <path d="M100 52 V60 M70 60 H130 M70 60 V68 M100 60 V68 M130 60 V68" stroke="#9bb" fill="none"/>
+              <rect x="55" y="68" width="30" height="12" rx="3" fill="#eee"/><rect x="88" y="68" width="24" height="12" rx="3" fill="#0e5e58"/><rect x="115" y="68" width="30" height="12" rx="3" fill="#eee"/>
+            </svg>
+            <div class="ln"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln s"></div>
+          </div>
+        </a>
+        <div>
+          <div class="meta"><span class="pill">Conference paper</span><span class="pill">First author</span><span class="pill">2025</span></div>
+          <h3><a href="https://doi.org/10.1109/ICCIT68739.2025.11490184" target="_blank" rel="noopener">Deep Learning Approach for Hierarchical Disease Classification from Bengali Text Symptoms</a></h3>
+          <p class="auth"><b>A. R. Dhruba</b>, M. I. Khan, S. Dhar</p>
+          <p class="venue">2025 28th International Conference on Computer and Information Technology (ICCIT), IEEE, Cox's Bazar, Bangladesh</p>
+          <p class="sum">My undergraduate thesis. I built the first hierarchical medical dataset for Bengali, 1,188 symptom descriptions labelled with a specialist and a disease, and a two-level BanglaBERT model that predicts the specialty first and the disease second, the way a referral works in a real clinic.</p>
+          <div class="nums">
+            <div><b>91.18%</b><span>accuracy</span></div>
+            <div><b>91.6%</b><span>F1 score</span></div>
+            <div><b>+6.4%</b><span>over flat classification</span></div>
+            <div><b>1,188</b><span>labelled Bengali samples</span></div>
+          </div>
+          <div class="acts">
+            <a class="btn go" href="https://doi.org/10.1109/ICCIT68739.2025.11490184" target="_blank" rel="noopener">Read on IEEE Xplore</a>
+            <a class="btn" href="#top">Try the demo above</a>
+          </div>
+          <details class="bib"><summary>Cite this paper (BibTeX)</summary>
+<pre>@inproceedings{dhruba2025hierarchical,
+  title     = {Deep Learning Approach for Hierarchical Disease Classification from Bengali Text Symptoms},
+  author    = {Dhruba, Aninda Roy and Khan, Muhammad Ibrahim and Dhar, Srijita},
+  booktitle = {2025 28th International Conference on Computer and Information Technology (ICCIT)},
+  address   = {Cox's Bazar, Bangladesh},
+  publisher = {IEEE},
+  year      = {2025},
+  doi       = {10.1109/ICCIT68739.2025.11490184}
+}</pre>
+            <button class="btn copy" type="button">Copy BibTeX</button>
+          </details>
+        </div>
+      </article>
+
+      <article class="pub" data-tags="bangla llm">
+        <a class="thumb" href="https://doi.org/10.1109/ICCIT68739.2025.11490197" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <div class="page">
+            <div class="pv">IEEE ICCIT 2025 · Cox's Bazar</div>
+            <div class="pt">A Generative Bangla Question Answering System Using Large Language Model for University Admission Related FAQs</div>
+            <div class="pa">Dhar, Murad, Dhruba</div>
+            <svg viewBox="0 0 200 80" role="img" aria-label="Diagram: a question in Bengali answered by a language model">
+              <rect x="6" y="6" width="120" height="24" rx="10" fill="#eef4f3"/><text x="16" y="22" font-size="10" fill="#0e1a1a" font-family="'Noto Sans Bengali',sans-serif">ভর্তির যোগ্যতা কী?</text>
+              <rect x="64" y="40" width="130" height="32" rx="10" fill="#0e5e58"/><rect x="76" y="50" width="96" height="4" rx="2" fill="#9fd8cf"/><rect x="76" y="59" width="70" height="4" rx="2" fill="#9fd8cf"/>
+              <circle cx="186" cy="18" r="10" fill="#d8492a"/><text x="186" y="21.5" text-anchor="middle" font-size="9" fill="#fff" font-family="Inter,sans-serif">LLM</text>
+            </svg>
+            <div class="ln"></div><div class="ln s"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div>
+          </div>
+        </a>
+        <div>
+          <div class="meta"><span class="pill">Conference paper</span><span class="pill">2025</span></div>
+          <h3><a href="https://doi.org/10.1109/ICCIT68739.2025.11490197" target="_blank" rel="noopener">A Generative Bangla Question Answering System Using Large Language Model for University Admission Related Frequently Asked Questions</a></h3>
+          <p class="auth">S. Dhar, H. Murad, <b>A. R. Dhruba</b></p>
+          <p class="venue">2025 28th International Conference on Computer and Information Technology (ICCIT), IEEE, Cox's Bazar, Bangladesh</p>
+          <p class="sum">A question-answering system that helps Bangladeshi students with university admission questions in Bangla. We built a dataset of 5,000 Bangla question-answer pairs and compared fine-tuned LLaMA, Qwen, Gemma, Mistral, DeepSeek and TinyLlama models; DeepSeek and LLaMA came out on top.</p>
+          <div class="nums">
+            <div><b>5,000</b><span>Bangla QA pairs</span></div>
+            <div><b>0.987</b><span>mean reciprocal rank, DeepSeek</span></div>
+            <div><b>6</b><span>open LLMs compared</span></div>
+          </div>
+          <div class="acts">
+            <a class="btn go" href="https://doi.org/10.1109/ICCIT68739.2025.11490197" target="_blank" rel="noopener">Read on IEEE Xplore</a>
+          </div>
+          <details class="bib"><summary>Cite this paper (BibTeX)</summary>
+<pre>@inproceedings{dhar2025generative,
+  title     = {A Generative Bangla Question Answering System Using Large Language Model for University Admission Related Frequently Asked Questions},
+  author    = {Dhar, Srijita and Murad, Hasan and Dhruba, Aninda Roy},
+  booktitle = {2025 28th International Conference on Computer and Information Technology (ICCIT)},
+  address   = {Cox's Bazar, Bangladesh},
+  publisher = {IEEE},
+  year      = {2025},
+  doi       = {10.1109/ICCIT68739.2025.11490197}
+}</pre>
+            <button class="btn copy" type="button">Copy BibTeX</button>
+          </details>
+        </div>
+      </article>
+
+      <div class="wip" data-tags="medical">
+        <div>
+          <div class="meta"><span class="pill">Under review</span></div>
+          <h3>Do medical vision-language models actually use the image?</h3>
+          <p>We test how much medical vision-language models rely on visual evidence in chest X-rays, using sham-controlled interventions.</p>
+        </div>
+      </div>
+      <p class="empty" id="pubEmpty" hidden>No papers in this group yet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap cols">
+    <div>
+      <div class="head"><h2>Experience</h2></div>
+      <ol class="tl">
+        <li class="now">
+          <div class="when">Aug 2025 to now</div>
+          <h3>Lecturer</h3>
+          <div class="org">Dept. of CSE, Northern University Bangladesh</div>
+          <ul>
+            <li>Write my own course material and exams instead of recycling old slide decks, which takes longer but I think is worth it</li>
+            <li>Bring newer material into class, like modern Java and LLMs in the AI course</li>
+            <li>Supervise student research groups, three so far and six more right now</li>
+          </ul>
+        </li>
+        <li>
+          <div class="when">May 2025 to Feb 2026</div>
+          <h3>Research Associate</h3>
+          <div class="org">Learnify Research Lab</div>
+          <ul>
+            <li>Worked through the categories of bias that show up in NLP systems, more than I expected going in</li>
+            <li>Co-wrote the fairness review now published in Elsevier's Array</li>
+          </ul>
+        </li>
+        <li>
+          <div class="when">Mar to Jun 2025</div>
+          <h3>Research Collaborator</h3>
+          <div class="org">with Md. Kamrul Hasan, Dept. of CSE, CUET</div>
+          <ul>
+            <li>Scraped and cleaned PGCB's electrical load data going back to 2016</li>
+            <li>Tried a handful of forecasting approaches before landing on one that got MAPE down to 1.09%, which I was genuinely pleased about</li>
+          </ul>
+        </li>
+        <li>
+          <div class="when">Jun 2024 to Jul 2025</div>
+          <h3>Undergraduate thesis</h3>
+          <div class="org">with Dr. Muhammad Ibrahim Khan, Professor, Dept. of CSE, CUET</div>
+          <ul>
+            <li>Built a dataset of patient conversations across 4 medical specializations, mostly by hand at first</li>
+            <li>Designed a hierarchical classifier with a custom loss function; part of this is now published at IEEE ICCIT 2025</li>
+          </ul>
+        </li>
+        <li>
+          <div class="when">Dec 2024 to Jan 2025</div>
+          <h3>Industrial Attachment</h3>
+          <div class="org">RedDot Digital Limited, Dhaka</div>
+          <ul>
+            <li>My first real look at how software actually ships. SDLC on paper is tidy, in practice it's a lot of Slack messages</li>
+            <li>Sat in on QA and deployment, and took notes I still use when teaching</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+    <div>
+      <div class="head"><h2>Education</h2></div>
+      <div class="edu">
+        <div class="row">
+          <div><h3>B.Sc. in Computer Science and Engineering</h3><div class="where">Chittagong University of Engineering and Technology (CUET)</div><span class="rank">Ranked 6th of 132</span></div>
+          <div class="num">2020 to 2025 · CGPA 3.89/4.00</div>
+        </div>
+        <div class="row">
+          <div><h3>Higher Secondary Certificate</h3><div class="where">Sonar Bangla College, Cumilla</div></div>
+          <div class="num">2019 · GPA 5.00/5.00</div>
+        </div>
+        <div class="row">
+          <div><h3>Secondary School Certificate</h3><div class="where">Barura Haji Nowab Ali Pilot High School, Cumilla</div></div>
+          <div class="num">2017 · GPA 5.00/5.00</div>
+        </div>
+      </div>
+      <div class="head" style="margin-top:44px"><h2>Skills</h2></div>
+      <div class="skills">
+        <div><b>Languages</b><span>C/C++, Java, Python, JavaScript</span></div>
+        <div><b>ML and deep learning</b><span>PyTorch, TensorFlow, scikit-learn, Hugging Face transformers, BanglaBERT, LLM fine-tuning, CNNs, RNNs</span></div>
+        <div><b>Data</b><span>Pandas, NumPy, Matplotlib, Seaborn, Jupyter, statistical modelling</span></div>
+        <div><b>Web</b><span>Next.js, Node.js, Flask, HTML/CSS, REST APIs</span></div>
+        <div><b>Tools</b><span>Git, Docker, GitHub Actions, Linux</span></div>
+        <div><b>Databases</b><span>MySQL, MongoDB, Firebase</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="teaching">
+  <div class="wrap">
+    <div class="head">
+      <h2>Teaching</h2>
+      <p>Eight courses at Northern University Bangladesh since August 2025. I've also supervised three student research groups and am working with six more now.</p>
+    </div>
+    <ul class="courses">
+      <li><b>Structured Programming Language</b><span>C, first-year foundations</span></li>
+      <li><b>Data Structures</b><span>From arrays to graphs</span></li>
+      <li><b>Discrete Mathematics</b><span>Logic, sets, counting, graphs</span></li>
+      <li><b>Object Oriented Programming II</b><span>Java, with modern language features</span></li>
+      <li><b>Artificial Intelligence and Expert Systems</b><span>Search to LLMs and generative AI</span></li>
+      <li><b>Microprocessor and Assembly Language</b><span>How the machine really runs code</span></li>
+      <li><b>Computer Networks</b><span>Layers, protocols, the internet</span></li>
+      <li><b>System Analysis and Design</b><span>Requirements to working systems</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="head"><h2>Things I've built</h2><a class="btn" href="https://github.com/D-R0Y" target="_blank" rel="noopener">See them on GitHub</a></div>
+    <div class="projs">
+      <div class="proj"><h3>Diabetic Retinopathy Detection</h3><p>Compared five CNN architectures for screening retinal scans, wrapped the best ensemble in a simple Flask interface.</p><div class="tech">TensorFlow · Keras · OpenCV · Flask</div></div>
+      <div class="proj"><h3>FreeToWork</h3><p>A service marketplace where people post jobs, professionals bid on them, and everyone gets real-time notifications instead of refreshing a page.</p><div class="tech">Next.js · MongoDB · REST</div></div>
+      <div class="proj"><h3>Maven</h3><p>A mobile e-learning app with a coin-based reward system and a dashboard for instructors to actually see how students are doing.</p><div class="tech">Flutter · Firebase · Firestore</div></div>
+      <div class="proj"><h3>Discord 1v1 Challenge Bot</h3><p>Built mostly for my own friend group. Pulls Codeforces problems for live duels and keeps a leaderboard nobody asked for but everyone checks.</p><div class="tech">Python · Discord.py · Codeforces API</div></div>
+      <div class="proj"><h3>Car Rental Management System</h3><p>An OOP coursework project that got more elaborate than it needed to: vehicle tracking, billing, the works.</p><div class="tech">Java · Design patterns</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="now">
+  <div class="wrap cols">
+    <div>
+      <div class="head"><h2>A few other things</h2></div>
+      <ul class="honors">
+        <li><b>Dean's List, CUET</b><span class="yr">2020 to 2025</span><span>Kept CGPA above 3.75 the whole way through</span></li>
+        <li><b>DevOps course, EDGE certification</b><span class="yr">2025</span><span>80 hours</span></li>
+        <li><b>UNLP Shared Task</b><span class="yr">2024</span><span>Placed 5th in two tracks</span></li>
+        <li><b>Competitive programming</b><span class="yr">ongoing</span><span>750+ problems solved across Codeforces, LeetCode and HackerRank</span></li>
+        <li><b>Creative Talent Search Competition</b><span class="yr">2019</span><span>1st in Mathematics and ICT, Cumilla regional round</span></li>
+        <li><b>Bangladesh Chemistry Olympiad</b><span class="yr">2018</span><span>18th, Cumilla regional round</span></li>
+        <li><b>39th Bangladesh Science Fair</b><span>3rd, regional round</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="head"><h2>Now</h2></div>
+      <div class="nowbox">
+        <h3>What's actually on my desk</h3>
+        <p class="d">Updated December 2026</p>
+        <ul>
+          <li>Applying to PhD programs for Fall 2027</li>
+          <li>Testing how much medical vision-language models rely on the image itself</li>
+          <li>Taking part in a second Bangla NLP shared task</li>
+          <li>Guiding six groups of thesis students</li>
+        </ul>
+      </div>
+      <div class="open">
+        <h3>Open to</h3>
+        <p>PhD opportunities and research collaborations in medical AI, trustworthy AI and NLP. Email is the fastest way to reach me: <a href="mailto:anindaroydhruv@gmail.com">anindaroydhruv@gmail.com</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <h2>Get in touch about research, teaching or a collaboration.</h2>
+    <div class="flinks">
+      <a class="btn pri" href="mailto:anindaroydhruv@gmail.com">Email me</a>
+      <a class="btn gh" href="https://scholar.google.com/citations?user=kiLhyQgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a class="btn gh" href="https://github.com/D-R0Y" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn gh" href="assets/Aninda_Roy_Dhruba_CV.pdf" target="_blank" rel="noopener">CV</a>
+    </div>
   </div>
 </footer>
 
+<a class="totop" id="toTop" href="#top" aria-label="Back to top">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</a>
+
 <script>
-  const themeBtn = document.getElementById('themeBtn');
+{
   const root = document.documentElement;
-  function syncThemeBtn(){
-    const dark = root.getAttribute('data-theme') === 'dark';
-    themeBtn.textContent = dark ? '☀ Light mode' : '☾ Dark mode';
-    themeBtn.setAttribute('aria-pressed', dark);
-  }
-  themeBtn.addEventListener('click', () => {
-    const dark = root.getAttribute('data-theme') === 'dark';
-    if (dark) root.removeAttribute('data-theme'); else root.setAttribute('data-theme','dark');
-    try { localStorage.setItem('theme', dark ? 'light' : 'dark'); } catch(e){}
-    syncThemeBtn();
+  const btn = document.getElementById('themeBtn');
+  const ico = document.getElementById('themeIco');
+  const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  const moon = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+  const sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  const isDark = () => {
+    const t = root.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return !!(mq && mq.matches);
+  };
+  const sync = () => {
+    const d = isDark();
+    ico.innerHTML = d ? sun : moon;
+    btn.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode');
+  };
+  btn.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    // matching the system again hands control back to it
+    const sys = mq && mq.matches ? 'dark' : 'light';
+    if (next === sys) root.removeAttribute('data-theme'); else root.setAttribute('data-theme', next);
+    try { if (next === sys) localStorage.removeItem('theme'); else localStorage.setItem('theme', next); } catch (e) {}
+    sync();
   });
-  syncThemeBtn();
+  if (mq && mq.addEventListener) mq.addEventListener('change', sync);
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  sync();
 
-  const toggle = document.getElementById('navToggle');
-  const list = document.getElementById('navList');
-  toggle.addEventListener('click', () => list.classList.toggle('open'));
-  list.querySelectorAll('a').forEach(a => a.addEventListener('click', () => list.classList.remove('open')));
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Reveal project cards as they scroll into view
-  const cards = document.querySelectorAll('.proj');
+  // back to top
+  const toTop = document.getElementById('toTop');
+  const syncTop = () => toTop.classList.toggle('show', window.scrollY > window.innerHeight * .8);
+  window.addEventListener('scroll', syncTop, { passive: true });
+  syncTop();
+  toTop.addEventListener('click', e => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    document.querySelector('.brand').focus({ preventScroll: true });
+  });
+
+  // phone menu
+  const menuBtn = document.getElementById('menuBtn');
+  const menu = document.getElementById('links');
+  const setMenu = (open) => { menu.classList.toggle('show', open); menuBtn.setAttribute('aria-expanded', String(open)); };
+  menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('show')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', e => { if (!e.target.closest('nav')) setMenu(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('show')) { setMenu(false); menuBtn.focus(); }
+  });
+  menu.parentElement.addEventListener('focusout', e => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMenu(false); });
+
+  // hierarchical classifier demo: plays once, then only when someone picks a case
+  const cases = [
+    { s: 0, d: ['Pneumonia', 'Asthma', 'Tuberculosis'], a: 0 },
+    { s: 1, d: ['Eczema', 'Fungal infection', 'Psoriasis'], a: 1 },
+    { s: 2, d: ['Acid reflux', 'Gastritis', 'Peptic ulcer'], a: 0 },
+    { s: 3, d: ['Tension headache', 'Migraine', 'Epilepsy'], a: 1 }
+  ];
+  const specEls = [...document.querySelectorAll('#dSpec li')];
+  const disList = document.getElementById('dDis');
+  const caseBtns = [...document.querySelectorAll('.case')];
+  let timers = [];
+  const say = document.getElementById('demoSay');
+  const clear = () => { timers.forEach(clearTimeout); timers = []; };
+  const later = (fn, ms) => timers.push(setTimeout(fn, reduce ? 0 : ms));
+  const run = (i, speak) => {
+    clear();
+    const c = cases[i];
+    caseBtns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    specEls.forEach(li => li.classList.remove('hit', 'scan'));
+    disList.innerHTML = c.d.map(x => '<li></li>').join('');
+    const dis = [...disList.children];
+    dis.forEach((li, k) => { li.textContent = c.d[k]; li.style.opacity = '.35'; });
+    let t = 0;
+    for (let k = 0; k <= c.s; k++) {
+      const li = specEls[k];
+      later(() => { specEls.forEach(x => x.classList.remove('scan')); li.classList.add('scan'); }, t);
+      t += 160;
+    }
+    later(() => { specEls.forEach(x => x.classList.remove('scan')); specEls[c.s].classList.add('hit'); dis.forEach(li => li.style.opacity = '1'); }, t + 80);
+    t += 260;
+    dis.forEach((li, k) => {
+      later(() => { dis.forEach(x => x.classList.remove('scan')); li.classList.add('scan'); }, t);
+      t += 170;
+    });
+    later(() => { dis.forEach(x => x.classList.remove('scan')); dis[c.a].classList.add('hit'); if (speak) say.textContent = 'Specialist: ' + specEls[c.s].textContent + '. Disease: ' + c.d[c.a] + '.'; }, t + 80);
+  };
+  caseBtns.forEach(b => b.addEventListener('click', () => {
+    run(Number(b.dataset.i), true);
+  }));
+  run(0);
+
+  // publication filters
+  const chips = [...document.querySelectorAll('#filters .chip')];
+  const items = [...document.querySelectorAll('#pubList [data-tags]')];
+  const empty = document.getElementById('pubEmpty');
+  chips.forEach(ch => ch.addEventListener('click', () => {
+    const f = ch.dataset.f;
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c === ch)));
+    let shown = 0;
+    items.forEach(it => {
+      const ok = f === 'all' || it.dataset.tags.split(' ').includes(f);
+      it.hidden = !ok;
+      if (ok) shown++;
+    });
+    empty.hidden = shown > 0;
+  }));
+
+  // copy BibTeX
+  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+    const txt = b.parentElement.querySelector('pre').textContent;
+    try { await navigator.clipboard.writeText(txt); b.textContent = 'Copied'; }
+    catch (e) { b.textContent = 'Select the text above to copy'; }
+    setTimeout(() => { b.textContent = 'Copy BibTeX'; }, 2200);
+  }));
+
+  // highlight the nav link for the section on screen
+  const navLinks = [...document.querySelectorAll('#links a')];
+  const secs = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.15 });
-    cards.forEach(c => io.observe(c));
-  } else {
-    cards.forEach(c => c.classList.add('in'));
+    const navObs = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (!e.isIntersecting) return;
+        navLinks.forEach(a => {
+          const on = a.getAttribute('href') === '#' + e.target.id;
+          a.classList.toggle('on', on);
+          if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    secs.forEach(s => navObs.observe(s));
   }
+}
 </script>
-
 </body>
 </html>
